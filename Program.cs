@@ -176,7 +176,7 @@ public class MainWindow : Window
 
     void SaveGames()
     {
-        Directory.CreateDirectory(Dir);
+        System.IO.Directory.CreateDirectory(Dir);
         System.IO.File.WriteAllText(Store, JsonSerializer.Serialize(games));
     }
 
