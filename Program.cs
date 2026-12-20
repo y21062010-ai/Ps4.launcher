@@ -82,7 +82,7 @@ public class MainWindow : Window
 
         bridge.Left += () => Dispatcher.Invoke(() => Move(-1));
         bridge.Right += () => Dispatcher.Invoke(() => Move(1));
-        bridge.Select += () => Dispatcher.Invoke(Activate);
+        bridge.Select += () => Dispatcher.Invoke(ActivateSelected);
         bridge.Start();
 
         var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
@@ -100,7 +100,7 @@ public class MainWindow : Window
         {
             case Key.Left: Move(-1); break;
             case Key.Right: Move(1); break;
-            case Key.Enter: Activate(); break;
+            case Key.Enter: ActivateSelected(); break;
             case Key.Delete: Remove(); break;
             case Key.Escape: Close(); break;
         }
@@ -112,7 +112,7 @@ public class MainWindow : Window
         Build();
     }
 
-    void Activate()
+    void ActivateSelected()
     {
         if (sel == games.Count) AddGame();
         else Launch(games[sel]);
